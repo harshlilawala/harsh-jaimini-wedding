@@ -1,0 +1,231 @@
+/* Base Paper, Botanical Wedding Card Pattern & Mandala Watermark Texture */
+body {
+  background-color: #FAF6F0;
+  color: #261D1A;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  overflow-x: hidden;
+  background-image:
+    radial-gradient(circle at 12% 14%, rgba(197, 155, 39, 0.11) 0%, transparent 45%),
+    radial-gradient(circle at 88% 86%, rgba(107, 21, 26, 0.08) 0%, transparent 45%),
+    url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23C59B27' stroke-opacity='0.09' stroke-width='0.8'%3E%3Ccircle cx='60' cy='60' r='44'/%3E%3Ccircle cx='60' cy='60' r='22'/%3E%3Cpath d='M60 8 C66 28 66 28 60 48 C54 28 54 28 60 8 Z'/%3E%3Cpath d='M60 72 C66 92 66 92 60 112 C54 92 54 92 60 72 Z'/%3E%3Cpath d='M8 60 C28 54 28 54 48 60 C28 66 28 66 8 60 Z'/%3E%3Cpath d='M72 60 C92 54 92 54 112 60 C92 66 92 66 72 60 Z'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Subtle Luxury Wedding Card Backdrop inside Sections */
+.wedding-card-bg {
+  background-color: rgba(255, 253, 249, 0.94);
+  background-image:
+    radial-gradient(circle at 50% 0%, rgba(197, 155, 39, 0.08), transparent 60%),
+    url("data:image/svg+xml,%3Csvg width='160' height='160' viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23C59B27' stroke-opacity='0.065' stroke-width='0.9'%3E%3Cpath d='M80 15 Q110 50 80 80 Q50 50 80 15 Z'/%3E%3Cpath d='M80 145 Q110 110 80 80 Q50 110 80 145 Z'/%3E%3Cpath d='M15 80 Q50 50 80 80 Q50 110 15 80 Z'/%3E%3Cpath d='M145 80 Q110 50 80 80 Q110 110 145 80 Z'/%3E%3Ccircle cx='80' cy='80' r='56' stroke-dasharray='3 4'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Uniform Circular Symbol Container for All Ritual Cards */
+.ritual-circle {
+  width: 3.25rem;
+  height: 3.25rem;
+  min-width: 3.25rem;
+  min-height: 3.25rem;
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Royal Arch Border Frame */
+.royal-arch {
+  border-top-left-radius: 14rem;
+  border-top-right-radius: 14rem;
+  border-bottom-left-radius: 1.5rem;
+  border-bottom-right-radius: 1.5rem;
+}
+
+@media (max-width: 640px) {
+  .royal-arch {
+    border-top-left-radius: 9rem;
+    border-top-right-radius: 9rem;
+  }
+}
+
+/* Smooth Page Transition */
+.page-section {
+  display: none;
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.page-section.active {
+  display: block;
+}
+
+.page-section.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Bottom Pill Active State */
+.nav-pill {
+  color: #5A4B44;
+  background-color: transparent;
+}
+
+.nav-pill:hover {
+  color: #6B151A;
+  background-color: rgba(197, 155, 39, 0.14);
+}
+
+.nav-pill.active-pill {
+  color: #FFFDF9;
+  background-color: #6B151A;
+}
+
+/* Gentle Shimmer & Floating Petal Animation */
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-6px) rotate(2deg); }
+}
+
+.animate-float {
+  animation: floatSlow 5.5s ease-in-out infinite;
+}
+
+@keyframes pulseHighlight {
+  0% { box-shadow: 0 0 0 0 rgba(197, 155, 39, 0.65); }
+  70% { box-shadow: 0 0 0 14px rgba(197, 155, 39, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(197, 155, 39, 0); }
+}
+
+.residence-highlight {
+  animation: pulseHighlight 1.6s ease-out 2;
+  border-color: #C59B27 !important;
+}
+
+/* Gold Hairline Ornament Divider */
+.gold-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.gold-divider::before,
+.gold-divider::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  max-width: 110px;
+  background: linear-gradient(90deg, transparent, #C59B27, transparent);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FAF6F0;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(197, 155, 39, 0.5);
+  border-radius: 9999px;
+}
+
+/* ===================================================================== */
+/* PRINT & PDF EXPORT STYLES (SMOOTH FAST RENDERING + 4-PAGE LAYOUT)     */
+/* ===================================================================== */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+
+  html,
+  body {
+    width: 210mm;
+    margin: 0 !important;
+    padding: 0 !important;
+    background-color: #FAF6F0 !important;
+    background-image: none !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  nav,
+  header,
+  #petalCanvas,
+  #toastNotification,
+  .no-print {
+    display: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+    filter: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .wedding-card-bg {
+    background-color: #FFFDF9 !important;
+    background-image: none !important;
+  }
+
+  main {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .page-section {
+    display: block !important;
+    opacity: 1 !important;
+    transform: none !important;
+    box-sizing: border-box !important;
+    padding: 8mm 10mm !important;
+    margin: 0 !important;
+    page-break-after: always !important;
+    break-after: page !important;
+  }
+
+  .page-section:last-of-type {
+    page-break-after: auto !important;
+    break-after: auto !important;
+  }
+
+  #page-2 > .wedding-card-bg {
+    padding: 16px 20px !important;
+  }
+
+  #page-2 .text-center.max-w-2xl {
+    margin-bottom: 14px !important;
+  }
+
+  #page-2 .grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+
+  #page-2 .sm\:aspect-square {
+    aspect-ratio: auto !important;
+    padding: 14px !important;
+  }
+
+  #ourResidenceCard {
+    margin-top: 12px !important;
+    padding: 12px 16px !important;
+  }
+
+  #page-3 .grid,
+  #page-4 .grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 14px !important;
+  }
+}
