@@ -1,8 +1,11 @@
+const TOTAL_PAGES = 5;
+
 const PAGE_TITLES = {
-  1: 'Page 1 of 4 • Welcome',
-  2: 'Page 2 of 4 • Rituals',
-  3: 'Page 3 of 4 • Wedding',
-  4: 'Page 4 of 4 • Reception',
+  1: 'Page 1 of 5 • Welcome',
+  2: 'Page 2 of 5 • Rituals',
+  3: 'Page 3 of 5 • Wedding',
+  4: 'Page 4 of 5 • Reception',
+  5: 'Page 5 of 5 • Lilawala Family',
 };
 
 let toastTimeoutId = null;
@@ -23,6 +26,7 @@ function showToast(message) {
 }
 
 function goToPage(pageNumber) {
+  const targetPage = Math.min(Math.max(Number(pageNumber) || 1, 1), TOTAL_PAGES);
   const sections = document.querySelectorAll('.page-section');
   const pills = document.querySelectorAll('.nav-pill');
   const indicator = document.getElementById('pageIndicatorText');
@@ -31,7 +35,7 @@ function goToPage(pageNumber) {
     section.classList.remove('active', 'visible');
   });
 
-  const target = document.getElementById(`page-${pageNumber}`);
+  const target = document.getElementById(`page-${targetPage}`);
   if (target) {
     target.classList.add('active');
     requestAnimationFrame(() => {
@@ -42,12 +46,12 @@ function goToPage(pageNumber) {
   }
 
   pills.forEach((pill) => {
-    const isCurrent = Number(pill.dataset.navPage) === pageNumber;
+    const isCurrent = Number(pill.dataset.navPage) === targetPage;
     pill.classList.toggle('active-pill', isCurrent);
   });
 
-  if (indicator && PAGE_TITLES[pageNumber]) {
-    indicator.textContent = PAGE_TITLES[pageNumber];
+  if (indicator && PAGE_TITLES[targetPage]) {
+    indicator.textContent = PAGE_TITLES[targetPage];
   }
 
   window.scrollTo({ top: 0, behavior: 'smooth' });
