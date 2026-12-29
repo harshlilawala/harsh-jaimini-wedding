@@ -1080,39 +1080,104 @@
         </p>
       </div>
 
-      <!-- Bottom Page Switcher -->
-      <div class="mt-6 flex items-center justify-between pt-3.5 border-t border-gold/25 no-print">
-        <button
-          type="button"
-          onclick="goToPage(3)"
-          class="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-charcoalSoft hover:text-maroon transition-colors cursor-pointer py-1.5 px-3"
-        >
-          <span>← Reception</span>
-        </button>
-        <button
-          type="button"
-          onclick="goToPage(1)"
-          class="inline-flex items-center gap-2 bg-ivoryWarm hover:bg-gold/20 text-maroon border border-gold/50 text-xs sm:text-sm font-semibold px-5 py-2 rounded-full transition-colors cursor-pointer"
-        >
-          <span>↺ Back to Start</span>
-        </button>
-      </div>
-    </div>
-  </div>
-</section>
+                <!-- Bottom Page Switcher -->
+          <!-- <div class="mt-8 flex items-center justify-between pt-4 border-t border-gold/25"> -->
+        <div class="mt-8 flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-gold/25 no-print">
+            <button
+              type="button"
+              onclick="goToPage(3)"
+              class="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-charcoalSoft hover:text-maroon transition-colors cursor-pointer py-2 px-3"
+            >
+              <span>← Reception</span>
+            </button>
 
+            <button
+              type="button"
+              onclick="goToPage(5)"
+              class="inline-flex items-center gap-2 bg-maroon hover:bg-maroonDark text-ivoryLight border border-gold/60 text-xs sm:text-sm font-semibold px-5 py-2.5 rounded-full transition-colors cursor-pointer"
+            >
+              <span>Next: Well Wishers →</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PAGE 5: CLOSING / LILAWALA FAMILY WELCOME                           -->
+    <!-- =================================================================== -->
+    <section id="page-5" class="page-section" aria-label="Lilawala Family Welcome">
+      <div class="wedding-card-bg backdrop-blur-sm border border-gold/45 shadow-royal royal-arch p-5 sm:p-10 md:p-12 relative overflow-hidden">
+        <div class="border border-gold/30 royal-arch px-4 py-8 sm:px-10 sm:py-12 text-center relative">
+
+          <p class="text-xs sm:text-sm uppercase tracking-[0.22em] text-goldDark font-semibold mb-2">
+            With Love &amp; Warmth
+          </p>
+
+          <h2 class="font-cursive text-4xl sm:text-5xl text-maroon leading-tight mb-3">
+            Lilawala Family Welcomes You
+          </h2>
+
+          <p class="font-serif italic text-charcoalSoft text-base sm:text-lg max-w-2xl mx-auto leading-relaxed mb-7">
+            “With open hearts and folded hands, the Lilawala Family warmly welcomes you to celebrate Harsh &amp; Jaimini — your presence is our greatest blessing.”
+          </p>
+
+          <figure class="family-portrait-frame mx-auto max-w-2xl mb-7">
+            <img
+              src="./images/f1.jpeg"
+              alt="The Lilawala family with Harsh and Jaimini smiling together outdoors"
+              class="w-full h-72 sm:h-96 object-cover object-top rounded-2xl"
+              loading="lazy"
+            />
+          </figure>
+
+          <div class="gold-divider my-5">
+            <span class="text-gold text-base">✦</span>
+          </div>
+
+          <p class="font-serif text-xl sm:text-2xl font-semibold text-maroon">
+            Smt. Hema &amp; Shri Paresh Lilawala
+          </p>
+          <p class="text-xs sm:text-sm uppercase tracking-[0.22em] text-charcoalSoft font-medium mt-1">
+            Lilawala Family • Harsh &amp; Jaimini
+          </p>
+
+          <div class="mt-8 pt-5 border-t border-gold/25 flex flex-wrap items-center justify-center gap-3 sm:gap-4 no-print">
+            <button
+              type="button"
+              onclick="goToPage(4)"
+              class="inline-flex items-center justify-center gap-2 bg-ivoryWarm hover:bg-ivory text-maroon font-medium text-sm px-6 py-3 rounded-full border border-gold/60 transition-colors cursor-pointer"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+              </svg>
+              <span>Back to Previous Page</span>
+            </button>
+
+            <button
+              type="button"
+              onclick="goToPage(1)"
+              class="inline-flex items-center justify-center gap-2 bg-maroon hover:bg-maroonDark text-ivoryLight font-medium text-sm px-7 py-3 rounded-full border border-gold/60 shadow-md transition-colors cursor-pointer"
+            >
+              <span>Back to Page 1</span>
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </section>
 
 
   </main>
-
-  <!-- Fixed Bottom Navigation Dock -->
-  <nav aria-label="Invitation Page Navigation" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 no-print">
-    <div class="flex items-center gap-1 sm:gap-2 bg-ivoryLight/95 backdrop-blur-md border border-gold/60 shadow-pill rounded-full px-2.5 py-2">
+<!-- Fixed Bottom Navigation Dock -->
+  <nav aria-label="Invitation Page Navigation" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 no-print max-w-[95vw] overflow-x-auto">
+    <div class="flex items-center gap-1 sm:gap-2 bg-ivoryLight/95 backdrop-blur-md border border-gold/60 shadow-pill rounded-full px-2.5 py-2 whitespace-nowrap">
       <button
         type="button"
         data-nav-page="1"
         onclick="goToPage(1)"
-        class="nav-pill active-pill px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer"
+        class="nav-pill active-pill px-3 sm:px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer"
       >
         1. Welcome
       </button>
@@ -1120,7 +1185,7 @@
         type="button"
         data-nav-page="2"
         onclick="goToPage(2)"
-        class="nav-pill px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer"
+        class="nav-pill px-3 sm:px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer"
       >
         2. Rituals
       </button>
@@ -1128,7 +1193,7 @@
         type="button"
         data-nav-page="3"
         onclick="goToPage(3)"
-        class="nav-pill px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer"
+        class="nav-pill px-3 sm:px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer"
       >
         3. Reception
       </button>
@@ -1136,9 +1201,17 @@
         type="button"
         data-nav-page="4"
         onclick="goToPage(4)"
-        class="nav-pill px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer"
+        class="nav-pill px-3 sm:px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer"
       >
         4. Wedding
+      </button>
+      <button
+        type="button"
+        data-nav-page="5"
+        onclick="goToPage(5)"
+        class="nav-pill px-3 sm:px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer"
+      >
+        5. well-wishers
       </button>
     </div>
   </nav>
