@@ -47,8 +47,349 @@
 
   <!-- Custom Styles -->
   <link rel="stylesheet" href="styles.css" />
+
+      <style>
+    /* ========================================================================== */
+/* GHIBLI-INSPIRED VRINDAVAN WELCOME GATE                                     */
+/* ========================================================================== */
+  .ghibli-gate {
+    position: fixed;
+    inset: 0;
+    z-index: 9990;
+    display: grid;
+    place-items: center;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 24px 16px;
+    background: #faf6f0;
+    transition: opacity 0.7s ease, visibility 0.7s ease;
+  }
+  
+  /* Custom Vrindavan Background Image (Left Temple / Right Radha-Krishna) */
+  .ghibli-bg-scene {
+    position: fixed;
+    inset: -4%;
+    z-index: 0;
+    background: url("./images/vrindavan-bg.png") center / cover no-repeat;
+    animation: ghibliKenBurns 26s ease-in-out infinite alternate;
+    will-change: transform;
+    pointer-events: none;
+  }
+  
+  /* Soft Golden-Hour Tint + Edge Vignette so Side Art Glows & Center Stays Clear */
+  .ghibli-sky {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    background:
+      radial-gradient(circle at 50% 48%, rgba(250, 246, 240, 0.58) 0%, rgba(250, 246, 240, 0.16) 44%, rgba(38, 29, 26, 0.18) 100%),
+      radial-gradient(circle at 18% 42%, rgba(255, 224, 150, 0.22), transparent 40%),
+      radial-gradient(circle at 82% 45%, rgba(238, 190, 198, 0.22), transparent 42%);
+    pointer-events: none;
+  }
+  
+  .ghibli-sunrays {
+    position: fixed;
+    inset: -20%;
+    z-index: 2;
+    background: repeating-conic-gradient(
+      from 0deg at 50% 18%,
+      rgba(197, 155, 39, 0.08) 0deg 8deg,
+      transparent 8deg 22deg
+    );
+    animation: ghibliRaySpin 52s linear infinite;
+    pointer-events: none;
+  }
+  
+  /* Soft Floating Fireflies / Sparkles */
+  .ghibli-sparkles {
+    position: fixed;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background-image:
+      radial-gradient(circle at 16% 28%, rgba(255, 244, 200, 0.9) 0 2px, transparent 4px),
+      radial-gradient(circle at 26% 62%, rgba(232, 213, 158, 0.85) 0 2.5px, transparent 5px),
+      radial-gradient(circle at 78% 34%, rgba(255, 244, 200, 0.9) 0 2px, transparent 4px),
+      radial-gradient(circle at 86% 68%, rgba(246, 196, 206, 0.85) 0 2.5px, transparent 5px),
+      radial-gradient(circle at 52% 14%, rgba(255, 250, 220, 0.9) 0 2px, transparent 4px);
+    animation: ghibliSparklePulse 5.5s ease-in-out infinite alternate;
+  }
+  
+  .ghibli-petals {
+    position: fixed;
+    inset: 0;
+    z-index: 3;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  
+  .ghibli-petal {
+    position: absolute;
+    top: -12%;
+    width: 12px;
+    height: 8px;
+    border-radius: 100% 0 100% 0;
+    background: linear-gradient(135deg, #f6c4ce, #e8b84b);
+    opacity: 0.78;
+    animation: ghibliPetalFall var(--dur, 11s) linear var(--delay, 0s) infinite;
+  }
+  
+  /* Centered Translucent Ivory / Gold Glass Card */
+  .ghibli-gate__inner {
+    position: relative;
+    z-index: 4;
+    width: 100%;
+    max-width: 680px;
+    text-align: center;
+    padding: 28px 22px;
+    border-radius: 28px;
+    background: rgba(250, 246, 240, 0.72);
+    border: 1px solid rgba(197, 155, 39, 0.55);
+    box-shadow: 0 24px 60px rgba(107, 21, 26, 0.14);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease;
+  }
+  
+  .ghibli-couple-stage {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    max-width: 500px;
+    margin: 0 auto;
+    align-items: center;
+  }
+  
+  .ghibli-photo-arch {
+    position: relative;
+    margin: 0;
+    aspect-ratio: 3 / 4;
+    border-radius: 999px 999px 26px 26px;
+    padding: 7px;
+    background: linear-gradient(160deg, #e8d59e, #a8c3ad 52%, #e8b8c2);
+    box-shadow: 0 16px 34px rgba(38, 29, 26, 0.18);
+    overflow: hidden;
+    animation: ghibliFloat 6.5s ease-in-out infinite;
+  }
+  
+  .ghibli-photo-arch--right {
+    animation-delay: -3.2s;
+  }
+  
+  .ghibli-photo-arch img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 20%;
+    border-radius: 999px 999px 20px 20px;
+    filter: saturate(1.06) contrast(1.02) brightness(1.02);
+  }
+  
+  .ghibli-enter-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 32px;
+    border-radius: 999px;
+    border: 1px solid rgba(232, 213, 158, 0.85);
+    background: linear-gradient(135deg, #6b151a, #4d0d11);
+    color: #fffdf9;
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    box-shadow: 0 14px 30px rgba(107, 21, 26, 0.28);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  
+  .ghibli-enter-btn:hover {
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 18px 36px rgba(107, 21, 26, 0.34);
+  }
+  
+  /* Parting Curtains & Golden Iris Transition */
+  .ghibli-curtain {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    width: 52%;
+    z-index: 6;
+    pointer-events: none;
+    opacity: 0;
+    background: linear-gradient(90deg, rgba(107, 21, 26, 0.92), rgba(154, 118, 21, 0.78));
+    transition: transform 1.05s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.35s ease;
+  }
+  
+  .ghibli-curtain--left {
+    left: 0;
+    transform: translateX(-100%);
+  }
+  
+  .ghibli-curtain--right {
+    right: 0;
+    transform: translateX(100%);
+  }
+  
+  .ghibli-iris {
+    position: fixed;
+    inset: 0;
+    z-index: 5;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(circle, rgba(255, 246, 214, 0.92) 0%, rgba(197, 155, 39, 0.24) 55%, transparent 75%);
+    transform: scale(0.4);
+    transition: transform 0.95s ease, opacity 0.95s ease;
+  }
+  
+  .ghibli-gate.is-leaving .ghibli-gate__inner {
+    opacity: 0;
+    transform: scale(1.08) translateY(-14px);
+  }
+  
+  .ghibli-gate.is-leaving .ghibli-curtain {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  
+  .ghibli-gate.is-leaving .ghibli-iris {
+    opacity: 1;
+    transform: scale(1.8);
+  }
+  
+  .ghibli-gate.is-done {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+  
+  @keyframes ghibliKenBurns {
+    0% { transform: scale(1) translate3d(0, 0, 0); }
+    100% { transform: scale(1.07) translate3d(-1.2%, -0.8%, 0); }
+  }
+  
+  @keyframes ghibliSparklePulse {
+    0% { opacity: 0.35; transform: translateY(0); }
+    100% { opacity: 0.95; transform: translateY(-6px); }
+  }
+  
+  @keyframes ghibliFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+  
+  @keyframes ghibliRaySpin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  
+  @keyframes ghibliPetalFall {
+    0% { transform: translate3d(0, -10vh, 0) rotate(0deg); }
+    100% { transform: translate3d(60px, 115vh, 0) rotate(360deg); }
+  }
+  
+  @media (max-width: 640px) {
+    .ghibli-gate__inner {
+      padding: 22px 16px;
+      background: rgba(250, 246, 240, 0.8);
+    }
+    .ghibli-couple-stage {
+      gap: 12px;
+    }
+  }
+  
+  @media (prefers-reduced-motion: reduce) {
+    .ghibli-bg-scene,
+    .ghibli-sunrays,
+    .ghibli-sparkles,
+    .ghibli-petal,
+    .ghibli-photo-arch {
+      animation: none;
+    }
+    .ghibli-gate,
+    .ghibli-gate__inner,
+    .ghibli-curtain,
+    .ghibli-iris {
+      transition-duration: 0.2s;
+    }
+  }
+  </style>
+  
 </head>
 <body class="min-h-screen flex flex-col justify-between pb-28 sm:pb-32 selection:bg-maroon selection:text-ivoryLight">
+
+  <!-- Animated -->
+
+   <div
+    id="ghibli-welcome-gate"
+    class="ghibli-gate no-print"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Welcome to Harsh and Jaimini's Wedding Invitation"
+  >
+    <!-- Soft Hand-Painted Vrindavan Background & Atmospheric Layers -->
+    <div class="ghibli-bg-scene" aria-hidden="true"></div>
+    <div class="ghibli-sky" aria-hidden="true"></div>
+    <div class="ghibli-sunrays" aria-hidden="true"></div>
+    <div class="ghibli-sparkles" aria-hidden="true"></div>
+    <div class="ghibli-petals" id="ghibliPetals" aria-hidden="true"></div>
+
+    <!-- Parting Temple / Garden Curtains -->
+    <div class="ghibli-curtain ghibli-curtain--left" aria-hidden="true"></div>
+    <div class="ghibli-curtain ghibli-curtain--right" aria-hidden="true"></div>
+    <div class="ghibli-iris" aria-hidden="true"></div>
+
+    <!-- Centered Translucent Ivory Card -->
+    <div class="ghibli-gate__inner">
+      <p class="font-gujarati text-maroon text-base sm:text-base font-bold tracking-wide mb-2">
+      || श्री गणेशाय नमः ||
+    </p>
+
+
+      <h1 class="font-cursive text-3xl sm:text-5xl text-maroon leading-tight">
+        Harsh &amp; Jaimini
+      </h1>
+
+      <p class="font-serif italic text-charcoalSoft text-base sm:text-xl max-w-lg mx-auto mt-2 mb-6">
+        “Two souls, one sacred garden — Harsh &amp; Jaimini begin their forever.”
+      </p>
+
+      <!-- Hand-Painted Garden Arch Frames for hj1.jpeg & hj2.jpeg -->
+      <div class="ghibli-couple-stage" aria-label="Harsh and Jaimini portraits">
+        <figure class="ghibli-photo-arch ghibli-photo-arch--left">
+          <img
+            src="./images/hj1.jpeg"
+            alt="Harsh and Jaimini smiling together in a sunlit garden"
+            loading="eager"
+          />
+        </figure>
+
+        <figure class="ghibli-photo-arch ghibli-photo-arch--right">
+          <img
+            src="./images/hj2.jpeg"
+            alt="Harsh and Jaimini in traditional attire surrounded by greenery"
+            loading="eager"
+          />
+        </figure>
+      </div>
+
+      <p class="text-xs sm:text-sm uppercase tracking-[0.22em] text-goldDark font-semibold mt-6">
+        Lilawala Family • Smt. Hema &amp; Shri Paresh Lilawala
+      </p>
+
+      <div class="mt-6">
+        <button
+          type="button"
+          id="enterCelebrationBtn"
+          class="ghibli-enter-btn"
+        >
+          <span>Enter Our Wedding Celebration</span>
+          <svg class="w-4 h-4 text-goldLight" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
 
   <!-- Decorative Top Gold & Maroon Heritage Border -->
   <div class="w-full h-1.5 bg-gradient-to-r from-maroon via-gold to-maroon"></div>
@@ -813,7 +1154,7 @@
 </button>
 
 <script src="./music.js" defer></script>
-
+<script src="./start.js" defer></script>
   <!-- Custom Script -->
   <script src="script.js"></script>
 </body>
