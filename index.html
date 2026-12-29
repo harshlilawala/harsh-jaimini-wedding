@@ -3,6 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+   <link
+  rel="preload"
+  as="image"
+  href="./vrindavan-bg.png"
+  fetchpriority="high"
+/>
   <title>Harsh &amp; Jaimini — Wedding Invitation</title>
 
   <!-- Google Fonts: Great Vibes, Alex Brush, Cormorant Garamond, Noto Serif Gujarati, Plus Jakarta Sans -->
@@ -451,11 +457,13 @@
           </p>
 
           <div class="relative mx-auto w-36 h-44 sm:w-40 sm:h-48 my-3 flex items-center justify-center animate-float">
-            <img
+             <img
               src="./Ganpati_Card.png"
               alt="Traditional Gujarati Wedding Card Ganpati Symbol"
               class="w-full h-full object-contain rounded-2xl"
-            />
+              loading="lazy"
+              decoding="async"
+          />
           </div>
 
           <div class="mt-2 max-w-xl mx-auto">
@@ -981,6 +989,8 @@
           src="Radha_krishna.png"
           alt="Radha and Krishna sacred wedding blessing"
           class="w-full h-auto object-contain mx-auto rounded-xl"
+          loading="lazy"
+          decoding="async"
         />
       </div>
 
@@ -1243,7 +1253,7 @@
 
 <script src="./music.js" defer></script>
 <script src="./start.js" defer></script>
-  <!-- Custom Script -->
-  <script src="script.js"></script>
+<script src="./script.js" defer></script>
+  
 </body>
 </html>
