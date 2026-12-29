@@ -3,11 +3,20 @@ const TOTAL_PAGES = 5;
 const PAGE_TITLES = {
   1: 'Page 1 of 5 • Welcome',
   2: 'Page 2 of 5 • Rituals',
-  3: 'Page 3 of 5 • Wedding',
-  4: 'Page 4 of 5 • Reception',
-  5: 'Page 5 of 5 • Lilawala Family',
+  3: 'Page 3 of 5 • Reception',
+  4: 'Page 4 of 5 • Wedding',
+  5: 'Page 5 of 5 • Well-Wishers',
 };
 
+const MOBILE_LABELS = {
+  1: '1. Welcome',
+  2: '2. Rituals',
+  3: '3. Reception',
+  4: '4. Wedding',
+  5: '5. Well-Wishers',
+};
+
+let currentPage = 1;
 let toastTimeoutId = null;
 
 function showToast(message) {
@@ -23,6 +32,35 @@ function showToast(message) {
   toastTimeoutId = setTimeout(() => {
     toast.classList.add('hidden');
   }, 2800);
+}
+
+function updateMobileNav(pageNumber) {
+  currentPage = pageNumber;
+
+  const label = document.getElementById('mobileNavLabel');
+  const dotsWrap = document.getElementById('mobileNavDots');
+  const prevBtn = document.getElementById('mobilePrevBtn');
+  const nextBtn = document.getElementById('mobileNextBtn');
+
+  if (label) {
+    label.textContent = MOBILE_LABELS[pageNumber] || `Page ${pageNumber}`;
+  }
+
+  if (dotsWrap) {
+    dotsWrap.dataset.page = String(pageNumber);
+    dotsWrap.querySelectorAll('.mobile-dot').forEach((dot) => {
+      const isCurrent = Number(dot.dataset.dotPage) === pageNumber;
+      dot.classList.toggle('is-active', isCurrent);
+      dot.setAttribute('aria-current', isCurrent ? 'true' : 'false');
+    });
+  }
+
+  if (prevBtn) prevBtn.disabled = pageNumber <= 1;
+  if (nextBtn) nextBtn.disabled = pageNumber >= TOTAL_PAGES;
+}
+
+function stepPage(delta) {
+  goToPage(currentPage + delta);
 }
 
 function goToPage(pageNumber) {
@@ -48,12 +86,14 @@ function goToPage(pageNumber) {
   pills.forEach((pill) => {
     const isCurrent = Number(pill.dataset.navPage) === targetPage;
     pill.classList.toggle('active-pill', isCurrent);
+    pill.setAttribute('aria-current', isCurrent ? 'page' : 'false');
   });
 
   if (indicator && PAGE_TITLES[targetPage]) {
     indicator.textContent = PAGE_TITLES[targetPage];
   }
 
+  updateMobileNav(targetPage);
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
@@ -132,6 +172,10 @@ function initFloatingPetals() {
   draw();
 }
 
+window.goToPage = goToPage;
+window.stepPage = stepPage;
+
 document.addEventListener('DOMContentLoaded', () => {
   initFloatingPetals();
+  updateMobileNav(1);
 });
