@@ -176,6 +176,32 @@ body {
   display: block;
   filter: saturate(1.04) contrast(1.02);
 }
+.mobile-dot {
+  width: 7px;
+  height: 7px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(154, 118, 21, 0.35);
+  transition: transform 0.25s ease, background-color 0.25s ease, width 0.25s ease;
+  cursor: pointer;
+}
+
+/* Page-wise active colors */
+#mobileNavDots[data-page="1"] .mobile-dot.is-active { background: #6b151a; width: 14px; } /* Welcome: maroon */
+#mobileNavDots[data-page="2"] .mobile-dot.is-active { background: #c59b27; width: 14px; } /* Rituals: antique gold */
+#mobileNavDots[data-page="3"] .mobile-dot.is-active { background: #9d4edd; width: 14px; } /* Reception: plum */
+#mobileNavDots[data-page="4"] .mobile-dot.is-active { background: #b8332a; width: 14px; } /* Wedding: vermilion */
+#mobileNavDots[data-page="5"] .mobile-dot.is-active { background: #4e7357; width: 14px; } /* Well-Wishers: sage */
+
+@media (max-width: 639px) {
+  .music-btn,
+  #music-btn {
+    bottom: 80px !important;
+    right: 14px !important;
+    z-index: 45;
+  }
+}
 
 @media (prefers-reduced-motion: reduce) {
   .family-portrait-frame {
