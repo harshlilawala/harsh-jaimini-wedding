@@ -161,6 +161,14 @@ body {
 .music-btn.is-muted .music-icon {
   text-decoration: line-through;
 }
+@media (max-width: 639px) {
+  .music-btn,
+  #music-btn {
+    bottom: 80px !important;
+    right: 14px !important;
+    z-index: 45;
+  }
+}
 /* ========================================================================== */
 /* PAGE 5 — FAMILY PORTRAIT FRAME                                             */
 /* ========================================================================== */
