@@ -1171,60 +1171,75 @@
 
   </main>
 <!-- Fixed Bottom Navigation Dock -->
-  <nav aria-label="Invitation Page Navigation" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 no-print max-w-[95vw] overflow-x-auto">
-    <div class="flex items-center gap-1 sm:gap-2 bg-ivoryLight/95 backdrop-blur-md border border-gold/60 shadow-pill rounded-full px-2.5 py-2 whitespace-nowrap">
+  <nav
+    aria-label="Invitation Page Navigation"
+    class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 no-print"
+  >
+    <!-- Mobile View (320px - 639px): Balanced Prev / Title / Next Bar -->
+    <div class="flex sm:hidden items-center justify-between gap-3 w-[calc(100vw-24px)] max-w-sm bg-ivoryLight/95 backdrop-blur-md border border-gold/60 shadow-pill rounded-full px-2 py-1.5">
       <button
         type="button"
-        data-nav-page="1"
-        onclick="goToPage(1)"
-        class="nav-pill active-pill px-3 sm:px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer"
+        id="mobilePrevBtn"
+        onclick="stepPage(-1)"
+        aria-label="Previous page"
+        class="w-9 h-9 rounded-full flex items-center justify-center bg-ivoryWarm text-maroon border border-gold/40 text-sm font-bold disabled:opacity-35 cursor-pointer"
       >
+        ←
+      </button>
+
+      <div class="text-center flex-1 min-w-0">
+        <p id="mobileNavLabel" class="text-xs font-semibold text-maroon truncate">
+          1. Welcome
+        </p>
+        <div id="mobileNavDots" class="flex items-center justify-center gap-1.5 mt-1" aria-label="Page indicators">
+          <button type="button" data-dot-page="1" onclick="goToPage(1)" aria-label="Go to Page 1" class="mobile-dot is-active"></button>
+          <button type="button" data-dot-page="2" onclick="goToPage(2)" aria-label="Go to Page 2" class="mobile-dot"></button>
+          <button type="button" data-dot-page="3" onclick="goToPage(3)" aria-label="Go to Page 3" class="mobile-dot"></button>
+          <button type="button" data-dot-page="4" onclick="goToPage(4)" aria-label="Go to Page 4" class="mobile-dot"></button>
+          <button type="button" data-dot-page="5" onclick="goToPage(5)" aria-label="Go to Page 5" class="mobile-dot"></button>
+        </div>
+      </div>
+
+      <button
+        type="button"
+        id="mobileNextBtn"
+        onclick="stepPage(1)"
+        aria-label="Next page"
+        class="w-9 h-9 rounded-full flex items-center justify-center bg-maroon text-ivoryLight border border-gold/50 text-sm font-bold disabled:opacity-35 cursor-pointer"
+      >
+        →
+      </button>
+    </div>
+
+    <!-- Tablet & Desktop View (640px+): Full 5-Pill Bar -->
+    <div class="hidden sm:flex items-center gap-2 bg-ivoryLight/95 backdrop-blur-md border border-gold/60 shadow-pill rounded-full px-2.5 py-2 whitespace-nowrap">
+      <button type="button" data-nav-page="1" onclick="goToPage(1)" class="nav-pill active-pill px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer">
         1. Welcome
       </button>
-      <button
-        type="button"
-        data-nav-page="2"
-        onclick="goToPage(2)"
-        class="nav-pill px-3 sm:px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer"
-      >
+      <button type="button" data-nav-page="2" onclick="goToPage(2)" class="nav-pill px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer">
         2. Rituals
       </button>
-      <button
-        type="button"
-        data-nav-page="3"
-        onclick="goToPage(3)"
-        class="nav-pill px-3 sm:px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer"
-      >
+      <button type="button" data-nav-page="3" onclick="goToPage(3)" class="nav-pill px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer">
         3. Reception
       </button>
-      <button
-        type="button"
-        data-nav-page="4"
-        onclick="goToPage(4)"
-        class="nav-pill px-3 sm:px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer"
-      >
+      <button type="button" data-nav-page="4" onclick="goToPage(4)" class="nav-pill px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer">
         4. Wedding
       </button>
-      <button
-        type="button"
-        data-nav-page="5"
-        onclick="goToPage(5)"
-        class="nav-pill px-3 sm:px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer"
-      >
-        5. well-wishers
+      <button type="button" data-nav-page="5" onclick="goToPage(5)" class="nav-pill px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer">
+        5. Well-Wishers
       </button>
     </div>
   </nav>
-  <!-- Music Button -->
+
   <button
-  type="button"
-  id="music-btn"
-  class="music-btn"
-  aria-label="Toggle wedding music"
-  aria-pressed="false"
->
-  <span class="music-icon" aria-hidden="true">♪</span>
-</button>
+    type="button"
+    id="music-btn"
+    class="music-btn"
+    aria-label="Toggle wedding music"
+    aria-pressed="false"
+  >
+    <span class="music-icon" aria-hidden="true">♪</span>
+  </button>
 
 <script src="./music.js" defer></script>
 <script src="./start.js" defer></script>
