@@ -315,4 +315,21 @@ body {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
     gap: 14px !important;
   }
+  .page-section,
+  #page-5,
+  #page-5 .wedding-card-bg,
+  .family-portrait-frame,
+  .family-portrait-frame img {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    overflow: visible !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .family-portrait-frame img {
+    max-width: 100% !important;
+    height: auto !important;
+  }
 }
