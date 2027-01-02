@@ -19,6 +19,9 @@ const MOBILE_LABELS = {
 let currentPage = 1;
 let toastTimeoutId = null;
 
+const WEDDING_DATE_ISO = '2027-02-11T19:00:00+05:30';
+let countdownIntervalId = null;
+
 function showToast(message) {
   const toast = document.getElementById('toastNotification');
   if (!toast) return;
