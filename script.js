@@ -111,6 +111,50 @@ function sendBlessings() {
   showToast('Thank you for your warm blessings for Harsh & Jaimini!');
 }
 
+function updateWeddingCountdown() {
+  const wrap = document.getElementById('weddingCountdown');
+  const daysEl = document.getElementById('cdDays');
+  const hoursEl = document.getElementById('cdHours');
+  const minsEl = document.getElementById('cdMinutes');
+  const secsEl = document.getElementById('cdSeconds');
+  const statusEl = document.getElementById('cdStatus');
+
+  if (!wrap || !daysEl || !hoursEl || !minsEl || !secsEl) return;
+
+  const targetMs = Date.parse(WEDDING_DATE_ISO);
+  if (Number.isNaN(targetMs)) return;
+
+  const diffMs = targetMs - Date.now();
+
+  if (diffMs <= 0) {
+    daysEl.textContent = '00';
+    hoursEl.textContent = '00';
+    minsEl.textContent = '00';
+    secsEl.textContent = '00';
+    if (statusEl) statusEl.textContent = 'The sacred celebration has begun!';
+    return;
+  }
+
+  const totalSeconds = Math.floor(diffMs / 1000);
+  const days = Math.floor(totalSeconds / 86400);
+  const hours = Math.floor((totalSeconds % 86400) / 3600);
+  const minutes = Math.floor((totalSeconds % 3600) / 60);
+  const seconds = totalSeconds % 60;
+
+  daysEl.textContent = String(days).padStart(2, '0');
+  hoursEl.textContent = String(hours).padStart(2, '0');
+  minsEl.textContent = String(minutes).padStart(2, '0');
+  secsEl.textContent = String(seconds).padStart(2, '0');
+  if (statusEl) statusEl.textContent = '';
+}
+
+function initWeddingCountdown() {
+  updateWeddingCountdown();
+  if (countdownIntervalId) clearInterval(countdownIntervalId);
+  countdownIntervalId = setInterval(updateWeddingCountdown, 1000);
+}
+
+
 function downloadInvitationPDF() {
   window.print();
 }
@@ -175,7 +219,9 @@ function initFloatingPetals() {
 window.goToPage = goToPage;
 window.stepPage = stepPage;
 
+
 document.addEventListener('DOMContentLoaded', () => {
   initFloatingPetals();
   updateMobileNav(1);
+  initWeddingCountdown();
 });
