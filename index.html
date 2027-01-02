@@ -1114,7 +1114,7 @@
     
     </section>
 
-   <!-- =================================================================== -->
+  <!-- =================================================================== -->
     <!-- PAGE 5: CLOSING / LILAWALA FAMILY WELCOME                           -->
     <!-- =================================================================== -->
     <section id="page-5" class="page-section" aria-label="Lilawala Family Welcome">
@@ -1135,13 +1135,43 @@
 
           <figure class="family-portrait-frame mx-auto max-w-2xl mb-7">
             <img
-              src="./f1.jpeg"
+              src="./images/f1.webp"
               alt="The Lilawala family with Harsh and Jaimini smiling together outdoors"
               class="w-full h-auto block rounded-2xl"
               loading="lazy"
             />
           </figure>
+          <!--  -->
+          <div
+            id="weddingCountdown"
+            class="no-print max-w-xl mx-auto my-6 px-4 py-4 rounded-2xl border border-gold/40 bg-ivoryWarm/80"
+            aria-live="polite"
+          >
+            <p class="text-[11px] sm:text-xs uppercase tracking-[0.22em] text-goldDark font-semibold mb-3">
+              Time Left Until the Celebration
+            </p>
+            <div class="grid grid-cols-4 gap-2 sm:gap-3 text-center">
+              <div class="rounded-xl border border-gold/30 bg-ivoryLight/90 py-2.5 px-1">
+                <div id="cdDays" class="font-serif text-2xl sm:text-3xl font-semibold text-maroon">--</div>
+                <div class="text-[10px] sm:text-xs uppercase tracking-wider text-charcoalSoft">Days</div>
+              </div>
+              <div class="rounded-xl border border-gold/30 bg-ivoryLight/90 py-2.5 px-1">
+                <div id="cdHours" class="font-serif text-2xl sm:text-3xl font-semibold text-maroon">--</div>
+                <div class="text-[10px] sm:text-xs uppercase tracking-wider text-charcoalSoft">Hours</div>
+              </div>
+              <div class="rounded-xl border border-gold/30 bg-ivoryLight/90 py-2.5 px-1">
+                <div id="cdMinutes" class="font-serif text-2xl sm:text-3xl font-semibold text-maroon">--</div>
+                <div class="text-[10px] sm:text-xs uppercase tracking-wider text-charcoalSoft">Mins</div>
+              </div>
+              <div class="rounded-xl border border-gold/30 bg-ivoryLight/90 py-2.5 px-1">
+                <div id="cdSeconds" class="font-serif text-2xl sm:text-3xl font-semibold text-maroon">--</div>
+                <div class="text-[10px] sm:text-xs uppercase tracking-wider text-charcoalSoft">Secs</div>
+              </div>
+            </div>
+            <p id="cdStatus" class="text-xs italic text-charcoalSoft mt-2.5"></p>
+          </div>
 
+          <!--  -->
           <div class="gold-divider my-5">
             <span class="text-gold text-base">✦</span>
           </div>
@@ -1177,8 +1207,6 @@
         </div>
       </div>
     </section>
-
-
   </main>
 <!-- Fixed Bottom Navigation Dock -->
   <nav
